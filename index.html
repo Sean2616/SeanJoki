@@ -9,37 +9,86 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Space Mono', monospace; background-color: #FFF9EC; color: #000000; }
-        .font-gaming { font-family: 'Space Mono', monospace; }
-        .font-space-mono { font-family: 'Space Mono', monospace; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f4efea;
+            background-image: radial-gradient(#d5ccc3 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            color: #000000;
+        }
+        .font-gaming { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-space-mono, .font-mono-saweria { font-family: 'Space Mono', monospace; }
         .font-navbar { font-family: 'Plus Jakarta Sans', sans-serif; }
         html, body { overflow-x: hidden; overflow-x: clip; }
-        .glass-card { background: #ffffff; border: 2px solid #000000; box-shadow: 5px 5px 0 #000000; }
-        nav.glass-card { box-shadow: 0 4px 0 #000000; }
-        .payment-card.active { border-color: #000000; background: #FFF3D1; box-shadow: 4px 4px 0 #000000; }
-        .tab-btn.active { background: #ffa500; color: #000000; border-color: #000000; box-shadow: 4px 4px 0 #000000; }
+        .neo-card {
+            background-color: #ffffff;
+            border: 3px solid #000000;
+            box-shadow: 6px 6px 0px #000000;
+            border-radius: 14px;
+        }
+        .neo-box {
+            border: 2.5px solid #000000;
+            box-shadow: 4px 4px 0px #000000;
+            border-radius: 12px;
+            transition: all 0.15s ease;
+        }
+        .neo-btn {
+            border: 3px solid #000000;
+            box-shadow: 4px 4px 0px #000000;
+            border-radius: 12px;
+            transition: all 0.1s ease;
+        }
+        .neo-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #000000; }
+        .neo-btn:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #000000; }
+        .neo-input {
+            background-color: #ffffff;
+            border: 2.5px solid #000000;
+            border-radius: 10px;
+            transition: all 0.15s ease;
+        }
+        .neo-input:focus {
+            outline: none;
+            background-color: #fffbeb;
+            box-shadow: 4px 4px 0px #000000;
+            transform: translate(-1px, -1px);
+        }
+        .neo-input.input-invalid {
+            border-color: #dc2626 !important;
+            background-color: #fef2f2 !important;
+        }
+        .payment-card.active {
+            background-color: #faae2b !important;
+            border-color: #000000 !important;
+            box-shadow: 3px 3px 0px #000000 !important;
+        }
+        .tab-btn.active {
+            background-color: #faae2b !important;
+            color: #000000 !important;
+            border-color: #000000 !important;
+            box-shadow: 3px 3px 0px #000000 !important;
+        }
         ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #FFF9EC; }
+        ::-webkit-scrollbar-track { background: #f4efea; }
         ::-webkit-scrollbar-thumb { background: #000000; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #e8890c; }
+        ::-webkit-scrollbar-thumb:hover { background: #faae2b; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#faae2b] selection:text-black">
 
     <!-- NAVBAR -->
-    <nav class="max-w-xl w-full mx-auto px-4 pt-5">
-        <div class="bg-[#fff9eb] border-2 border-black rounded-2xl px-5 py-3.5 flex items-center justify-between shadow-[4px_4px_0_#000]">
-            <div class="flex items-center gap-3 cursor-pointer min-w-0" onclick="switchServicePage('regular')">
-                <img src="logo.png" alt="Logo Sean Joki" class="w-11 h-11 object-cover bg-white border-2 border-black rounded-lg shadow-[2px_2px_0_#000] shrink-0">
+    <nav class="max-w-5xl w-full mx-auto px-3 sm:px-4 pt-3 sm:pt-5">
+        <div class="neo-card bg-[#fff9eb] px-3 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 sm:gap-3 cursor-pointer min-w-0" onclick="switchServicePage('regular')">
+                <img src="logo.png" alt="Logo Sean Joki" class="w-9 h-9 sm:w-11 sm:h-11 object-cover bg-white border-2 border-black rounded-lg shadow-[2px_2px_0px_#000] shrink-0">
                 <div class="min-w-0">
-                    <span class="font-navbar text-xl font-extrabold tracking-tight text-black block leading-none">
+                    <span class="font-navbar text-[15px] sm:text-xl font-extrabold tracking-tight text-black block leading-none whitespace-nowrap">
                         Sean <span class="bg-[#faae2b] px-1 border border-black rounded">Joki</span>
                     </span>
-                    <span class="font-space-mono text-[11px] text-gray-600">Joki Rank &amp; Joki Gendong</span>
+                    <span class="font-mono-saweria text-[10px] sm:text-[11px] text-gray-600 block mt-0.5 whitespace-nowrap">Joki Rank &amp; Gendong<span class="hidden sm:inline"> MLBB</span></span>
                 </div>
             </div>
-            <span class="font-navbar bg-[#8bd3dd] border-2 border-black px-3 py-1.5 rounded-lg text-xs font-extrabold shadow-[2px_2px_0_#000] flex items-center gap-1.5 whitespace-nowrap shrink-0">
-                <span class="relative flex h-2 w-2">
+            <span class="font-navbar bg-[#8bd3dd] border-2 border-black px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-extrabold shadow-[2px_2px_0px_#000] flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                <span class="relative flex h-2 w-2 shrink-0">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-600 opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
                 </span>
@@ -48,351 +97,402 @@
         </div>
     </nav>
 
-    <!-- HERO BANNER & MENU SWITCHER -->
-    <div class="relative bg-[#FFF9EC] pt-8 pb-4 border-b-2 border-black">
-        <div class="max-w-xl mx-auto px-4">
-            <div class="rounded-2xl bg-white p-5 sm:p-6 border-2 border-black relative overflow-hidden shadow-[6px_6px_0_#000]">
-                <div class="relative z-10 max-w-2xl">
-                    <span id="heroBadge" class="px-3 py-1 text-xs font-semibold bg-[#FFF3D1] text-[#e8890c] rounded-full border-2 border-black">
-                        ⚡ SEAN JOKI PROSES CEPAT 1x24 JAM
-                    </span>
-                    <h1 id="heroTitle" class="font-gaming text-2xl sm:text-3xl font-extrabold text-black mt-3">
-                        PUSH RANK TANPA PUSING BERSAMA TIM <span class="text-[#e8890c]">SEAN JOKI</span>
-                    </h1>
-                    <p id="heroDesc" class="text-[#555555] text-sm md:text-base mt-2">
-                        Melayani dari tier Grandmaster hingga Mythical Glory! 100% Amanah, Privasi Terjaga, Bonus Savage & Maniac, dan Winrate dijamin naik drastis.
-                    </p>
+    <!-- HERO BANNER -->
+    <header class="max-w-5xl w-full mx-auto px-3 sm:px-4 mt-3.5 sm:mt-6">
+        <div class="neo-card bg-[#faae2b] p-3.5 sm:p-8 relative overflow-hidden">
+            <div class="relative z-10">
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <div class="w-14 h-14 sm:w-24 sm:h-24 bg-white rounded-xl sm:rounded-2xl border-[2.5px] sm:border-[3px] border-black shadow-[3px_3px_0px_#000] sm:shadow-[4px_4px_0px_#000] shrink-0 overflow-hidden p-1 flex items-center justify-center">
+                        <img src="logo.png" alt="Sean Joki" class="w-full h-full object-cover rounded-lg">
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2 mb-1.5">
+                            <span id="heroBadge" class="inline-flex items-center bg-white border-2 border-black px-2 sm:px-2.5 py-0.5 rounded-md text-[9.5px] sm:text-xs font-mono-saweria font-bold shadow-[2px_2px_0px_#000] leading-snug">
+                                ⚡ PROSES CEPAT 1x24 JAM
+                            </span>
+                            <span class="inline-flex items-center bg-[#f582ae] border-2 border-black px-2 sm:px-2.5 py-0.5 rounded-md text-[9.5px] sm:text-xs font-mono-saweria font-bold shadow-[2px_2px_0px_#000] whitespace-nowrap">
+                                🎮 MOBILE LEGENDS
+                            </span>
+                        </div>
+                        <h1 id="heroTitle" class="text-base sm:text-3xl font-extrabold text-black leading-tight">
+                            Push Rank Tanpa Pusing Bersama Tim Sean Joki
+                        </h1>
+                        <p id="heroDesc" class="hidden sm:block text-sm font-medium text-black/80 mt-1 leading-snug">
+                            Melayani dari tier Grandmaster hingga Mythical Glory! 100% Amanah, Privasi Terjaga, Bonus Savage &amp; Maniac, dan Winrate dijamin naik drastis.
+                        </p>
+                    </div>
                 </div>
-                <i class="fa-solid fa-trophy text-orange-200 text-9xl absolute -right-4 -bottom-4 transform -rotate-12"></i>
+                <p id="heroDescMobile" class="sm:hidden text-[11.5px] font-semibold text-black/85 mt-2.5 pt-2 border-t border-black/15 leading-snug">
+                    Melayani dari tier Grandmaster hingga Mythical Glory! 100% Amanah, Privasi Terjaga, Bonus Savage &amp; Maniac, dan Winrate dijamin naik drastis.
+                </p>
             </div>
-
-            <!-- TOMBOL PILIH HALAMAN LAYANAN (2 MENU UTAMA) -->
-            <div class="grid grid-cols-2 gap-3 mt-6">
-                <button onclick="switchServicePage('regular')" id="tabBtnRegular" class="tab-btn active py-3.5 px-3 rounded-xl border-2 border-black bg-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-[5px_5px_0_#000]">
-                    <i class="fa-solid fa-bolt"></i>
-                    <span>Joki Rank <span class="hidden xl:inline text-xs font-normal opacity-80">(Login)</span></span>
-                </button>
-                <button onclick="switchServicePage('gendong')" id="tabBtnGendong" class="tab-btn py-3.5 px-3 rounded-xl border-2 border-black bg-white text-black font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-[5px_5px_0_#000]">
-                    <i class="fa-solid fa-users"></i>
-                    <span>Joki Gendong <span class="hidden xl:inline text-xs font-normal opacity-80">(Mabar)</span></span>
-                </button>
-            </div>
+            <i class="fa-solid fa-trophy text-black/10 text-8xl sm:text-9xl absolute -right-3 -bottom-4 transform -rotate-12 pointer-events-none"></i>
         </div>
-    </div>
+    </header>
 
-    <!-- MAIN CONTENT -->
-    <main class="max-w-xl mx-auto px-4 py-8 flex-grow w-full">
-        <div class="grid grid-cols-1 gap-6">
+    <!-- MAIN CONTENT (Desktop 3-kolom: Kiri 2 kolom form + daftar harga, Kanan 1 kolom Ringkasan Order Sticky) -->
+    <main class="max-w-5xl w-full mx-auto px-3 sm:px-4 mt-4 sm:mt-8 flex-grow">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-7 items-start">
 
-            <!-- KOLOM KIRI -->
-            <div class="space-y-6">
+            <!-- KOLOM KIRI: PILIH LAYANAN, KALKULATOR, DATA AKUN, PEMBAYARAN, DAFTAR HARGA -->
+            <div class="lg:col-span-2 space-y-4 sm:space-y-6">
+
+                <!-- PILIH LAYANAN JOKI -->
+                <div class="neo-card p-3.5 sm:p-5">
+                    <div class="flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
+                        <span class="text-xs sm:text-sm font-extrabold text-black uppercase tracking-wide">Pilih Layanan Joki</span>
+                        <span class="text-[10px] sm:text-xs font-mono-saweria font-bold bg-[#fff9eb] border-2 border-black px-2 py-0.5 rounded-md whitespace-nowrap">2 Mode</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+                        <button type="button" onclick="switchServicePage('regular')" id="tabBtnRegular" class="tab-btn active neo-btn py-2.5 sm:py-3 px-2.5 sm:px-3 bg-[#fff9eb] text-black text-left flex items-center gap-2 sm:gap-2.5">
+                            <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg bg-white border-2 border-black flex items-center justify-center shrink-0 text-xs sm:text-sm">
+                                <i class="fa-solid fa-bolt"></i>
+                            </span>
+                            <span class="min-w-0">
+                                <span class="block font-extrabold text-xs sm:text-sm leading-tight">Joki Rank</span>
+                                <span class="block text-[10px] sm:text-[11px] font-semibold text-black/75 leading-tight mt-0.5">Via Login Akun</span>
+                            </span>
+                        </button>
+                        <button type="button" onclick="switchServicePage('gendong')" id="tabBtnGendong" class="tab-btn neo-btn py-2.5 sm:py-3 px-2.5 sm:px-3 bg-[#fff9eb] text-black text-left flex items-center gap-2 sm:gap-2.5">
+                            <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg bg-white border-2 border-black flex items-center justify-center shrink-0 text-xs sm:text-sm">
+                                <i class="fa-solid fa-users"></i>
+                            </span>
+                            <span class="min-w-0">
+                                <span class="block font-extrabold text-xs sm:text-sm leading-tight">Joki Gendong</span>
+                                <span class="block text-[10px] sm:text-[11px] font-semibold text-black/75 leading-tight mt-0.5">Mabar Tanpa Login</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
 
                 <!-- HALAMAN 1: JOKI RANK REGULER (LOGIN AKUN) -->
-                <div id="sectionRegular" class="space-y-6">
-                    <div class="glass-card rounded-2xl p-5">
-                        <div class="flex items-center gap-3 mb-6 border-b-2 border-black pb-4">
-                            <span class="w-8 h-8 rounded-lg bg-[#ffa500] text-black font-bold flex items-center justify-center">1</span>
-                            <div>
-                                <h2 class="text-lg font-bold text-black">Kalkulator Joki Rank (Grandmaster - Glory)</h2>
-                                <p class="text-xs text-[#555555]">Akun kamu dimainkan oleh penjoki kami sampai mencapai target.</p>
+                <div id="sectionRegular" class="space-y-4 sm:space-y-6">
+                    <div class="neo-card p-3.5 sm:p-6">
+                        <div class="flex items-center gap-2.5 sm:gap-3 mb-4 sm:mb-5">
+                            <div class="bg-[#faae2b] border-2 border-black font-mono-saweria font-bold rounded-lg w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shadow-[3px_3px_0px_#000] text-sm sm:text-lg shrink-0">1</div>
+                            <div class="min-w-0">
+                                <h2 class="text-[15px] sm:text-lg font-extrabold text-black leading-tight">Kalkulator Joki Rank</h2>
+                                <p class="text-[11px] sm:text-xs text-gray-600 font-medium">Grandmaster – Glory • Dimainkan penjoki sampai target.</p>
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="bg-[#FFF8E1] p-4 rounded-xl border-2 border-black">
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-[#e8890c] mb-2"><i class="fa-solid fa-play mr-1"></i> Posisi Rank Saat Ini</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                            <div class="bg-[#fff9eb] p-3.5 sm:p-4 rounded-xl border-2 border-black shadow-[3px_3px_0px_#000]">
+                                <label class="block text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#d97706] mb-2.5"><i class="fa-solid fa-play mr-1"></i> Posisi Rank Saat Ini</label>
                                 <div class="space-y-3">
                                     <div>
-                                        <span class="text-xs text-[#555555]">Pilih Tier / Divisi</span>
-                                        <select id="startRank" onchange="handleRankChange('start')" class="w-full mt-1 bg-white border-2 border-black rounded-lg px-3 py-2.5 text-sm text-black focus:outline-none focus:border-black"></select>
+                                        <span class="text-[11px] sm:text-xs font-semibold text-gray-700">Pilih Tier / Divisi</span>
+                                        <select id="startRank" onchange="handleRankChange('start')" class="neo-input w-full mt-1 px-3 py-2.5 text-sm font-bold text-black"></select>
                                     </div>
                                     <div>
-                                        <span class="text-[11px] text-[#555555]" id="startStarLabel">Jumlah Bintang Saat Ini (0&#8288;-&#8288;5)</span>
-                                        <input type="number" id="startStar" value="1" min="0" max="5" oninput="calculateAll()" onchange="clampStarInput('start')" class="w-full mt-1 bg-white border-2 border-black rounded-lg px-3 py-2 text-sm text-black focus:outline-none focus:border-black">
+                                        <span class="text-[11px] font-semibold text-gray-700" id="startStarLabel">Jumlah Bintang Saat Ini (0&#8288;-&#8288;5)</span>
+                                        <input type="number" id="startStar" value="1" min="0" max="5" inputmode="numeric" oninput="handleStarInput('start')" onblur="clampStarInput('start')" class="neo-input w-full mt-1 px-3 py-2 text-sm font-mono-saweria font-bold text-black">
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="bg-[#FFF8E1] p-4 rounded-xl border-2 border-black">
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-600 mb-2"><i class="fa-solid fa-flag-checkered mr-1"></i> Target Rank Tujuan</label>
+                            <div class="bg-[#fff9eb] p-3.5 sm:p-4 rounded-xl border-2 border-black shadow-[3px_3px_0px_#000]">
+                                <label class="block text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-2.5"><i class="fa-solid fa-flag-checkered mr-1"></i> Target Rank Tujuan</label>
                                 <div class="space-y-3">
                                     <div>
-                                        <span class="text-xs text-[#555555]">Pilih Tier / Divisi</span>
-                                        <select id="targetRank" onchange="handleRankChange('target')" class="w-full mt-1 bg-white border-2 border-black rounded-lg px-3 py-2.5 text-sm text-black focus:outline-none focus:border-black"></select>
+                                        <span class="text-[11px] sm:text-xs font-semibold text-gray-700">Pilih Tier / Divisi</span>
+                                        <select id="targetRank" onchange="handleRankChange('target')" class="neo-input w-full mt-1 px-3 py-2.5 text-sm font-bold text-black"></select>
                                     </div>
                                     <div>
-                                        <span class="text-[11px] text-[#555555]" id="targetStarLabel">Target Bintang (0&#8288;-&#8288;5)</span>
-                                        <input type="number" id="targetStar" value="5" min="0" max="5" oninput="calculateAll()" onchange="clampStarInput('target')" class="w-full mt-1 bg-white border-2 border-black rounded-lg px-3 py-2 text-sm text-black focus:outline-none focus:border-black">
+                                        <span class="text-[11px] font-semibold text-gray-700" id="targetStarLabel">Target Bintang (0&#8288;-&#8288;5)</span>
+                                        <input type="number" id="targetStar" value="5" min="0" max="5" inputmode="numeric" oninput="handleStarInput('target')" onblur="clampStarInput('target')" class="neo-input w-full mt-1 px-3 py-2 text-sm font-mono-saweria font-bold text-black">
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div id="calcAlertRegular" class="hidden mt-4 p-3 rounded-lg bg-[#FEE2E2] border-2 border-black text-red-700 text-xs flex items-center gap-2">
-                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        <div id="calcAlertRegular" class="hidden mt-4 p-3 rounded-xl bg-[#FEE2E2] border-2 border-black text-red-700 text-xs font-bold flex items-center gap-2 shadow-[3px_3px_0px_#000]">
+                            <i class="fa-solid fa-triangle-exclamation shrink-0"></i>
                             <span>Rank Tujuan harus lebih tinggi dari Rank Saat Ini!</span>
                         </div>
 
-                        <div class="mt-4 p-4 rounded-xl bg-[#FFF3D1] border-2 border-black flex flex-wrap items-center justify-between gap-4">
+                        <div class="mt-4 p-3.5 sm:p-4 rounded-xl bg-[#faae2b]/25 border-2 border-black flex items-center justify-between gap-3">
                             <div>
-                                <span class="text-xs text-[#555555] block">Total Bintang Dikerjakan:</span>
-                                <span id="regTotalStarsDisplay" class="text-xl font-bold text-[#e8890c]">0 Bintang</span>
+                                <span class="text-[11px] sm:text-xs text-gray-700 font-semibold block">Total Bintang Dikerjakan:</span>
+                                <span id="regTotalStarsDisplay" class="font-mono-saweria text-lg sm:text-xl font-extrabold text-black">0 Bintang</span>
                             </div>
                             <div class="text-right">
-                                <span class="text-xs text-[#555555] block">Estimasi Pengerjaan:</span>
-                                <span id="regEstTimeDisplay" class="text-sm font-semibold text-black">1 - 2 Hari</span>
+                                <span class="text-[11px] sm:text-xs text-gray-700 font-semibold block">Estimasi Pengerjaan:</span>
+                                <span id="regEstTimeDisplay" class="text-xs sm:text-sm font-extrabold text-black">1 - 2 Hari</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="glass-card rounded-2xl p-5">
-                        <div class="flex items-center gap-3 mb-6 border-b-2 border-black pb-4">
-                            <span class="w-8 h-8 rounded-lg bg-[#ffa500] text-black font-bold flex items-center justify-center">2</span>
-                            <h2 class="text-lg font-bold text-black">Lengkapi Data Login Akun</h2>
+                    <div class="neo-card p-3.5 sm:p-6">
+                        <div class="flex items-center gap-2.5 sm:gap-3 mb-4 sm:mb-5">
+                            <div class="bg-[#8bd3dd] border-2 border-black font-mono-saweria font-bold rounded-lg w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shadow-[3px_3px_0px_#000] text-sm sm:text-lg shrink-0">2</div>
+                            <div class="min-w-0">
+                                <h2 class="text-[15px] sm:text-lg font-extrabold text-black leading-tight">Lengkapi Data Login Akun</h2>
+                                <p class="text-[11px] sm:text-xs text-gray-600 font-medium">Data login dipakai penjoki untuk memproses akunmu.</p>
+                            </div>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="text-xs text-black font-medium">Login Via <span class="text-red-600">*</span></label>
-                                <select id="loginVia" class="w-full mt-1 bg-white border-2 border-black rounded-lg px-3 py-2.5 text-sm text-black focus:outline-none focus:border-black">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                            <div class="sm:col-span-2">
+                                <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-1" for="loginVia">Login Via <span class="text-red-600">*</span></label>
+                                <select id="loginVia" class="neo-input w-full px-3 py-2.5 text-sm font-bold text-black">
                                     <option value="Moonton">Moonton (Rekomendasi)</option>
                                 </select>
                             </div>
                             <div class="sm:col-span-2">
-                                <div class="grid grid-cols-2 gap-3">
+                                <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
                                     <div>
-                                        <label class="text-xs text-black font-medium">User ID <span class="text-red-600">*</span></label>
-                                        <input type="text" id="userId" inputmode="numeric" placeholder="Cth: 12345678" class="w-full mt-1 bg-white border-2 border-black rounded-lg px-3 py-2 text-sm text-black focus:outline-none focus:border-black">
+                                        <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-1" for="userId">User ID <span class="text-red-600">*</span></label>
+                                        <input type="text" id="userId" inputmode="numeric" placeholder="Cth: 12345678" oninput="clearOrderError(this)" class="neo-input w-full px-3 py-2.5 text-sm font-mono-saweria font-bold text-black">
                                     </div>
                                     <div>
-                                        <label class="text-xs text-black font-medium">Server <span class="text-red-600">*</span></label>
-                                        <input type="text" id="userServer" inputmode="numeric" placeholder="Cth: 2123" class="w-full mt-1 bg-white border-2 border-black rounded-lg px-3 py-2 text-sm text-black focus:outline-none focus:border-black">
+                                        <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-1" for="userServer">Server <span class="text-red-600">*</span></label>
+                                        <input type="text" id="userServer" inputmode="numeric" placeholder="Cth: 2123" oninput="clearOrderError(this)" class="neo-input w-full px-3 py-2.5 text-sm font-mono-saweria font-bold text-black">
                                     </div>
                                 </div>
-                                <p class="text-[11px] text-[#555555] mt-1.5">Lihat di profil ML: angka sebelum kurung adalah User ID, angka di dalam kurung adalah Server.</p>
-                                <div class="flex items-center gap-3 mt-2">
-                                    <button type="button" id="btnCheckNick" onclick="checkNickname('')" class="bg-[#ffa500] hover:bg-[#ffb020] text-black font-bold px-4 py-2 rounded-lg border-2 border-black shadow-[3px_3px_0_#000] text-xs sm:text-sm flex-none">Cek Nickname</button>
-                                    <span id="nickStatus" class="text-xs font-semibold text-[#555555]"></span>
+                                <p class="text-[11px] text-gray-600 font-medium mt-1.5">Lihat di profil ML: angka sebelum kurung adalah User ID, angka di dalam kurung adalah Server.</p>
+                                <div class="flex flex-wrap items-center gap-2.5 mt-2.5">
+                                    <button type="button" id="btnCheckNick" onclick="checkNickname('')" class="neo-btn bg-[#faae2b] hover:bg-[#f5a00d] text-black font-extrabold px-4 py-2 text-xs sm:text-sm shrink-0">Cek Nickname</button>
+                                    <span id="nickStatus" class="text-xs font-semibold text-gray-600"></span>
                                 </div>
                                 <div class="mt-3">
-                                    <label class="text-xs text-black font-medium">Nickname <span class="text-red-600">*</span></label>
-                                    <input type="text" id="userNick" readonly placeholder="Nickname otomatis terisi setelah Cek Nickname" class="w-full mt-1 bg-white border-2 border-black rounded-lg px-3 py-2 text-sm text-black focus:outline-none focus:border-black">
+                                    <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-1" for="userNick">Nickname <span class="text-red-600">*</span></label>
+                                    <input type="text" id="userNick" readonly placeholder="Otomatis terisi setelah Cek Nickname" oninput="clearOrderError(this)" class="neo-input w-full px-3 py-2.5 text-sm font-bold text-black">
                                 </div>
                             </div>
                             <div>
-                                <label class="text-xs text-black font-medium">Email / No. HP Akun <span class="text-red-600">*</span></label>
-                                <input type="text" id="userEmail" placeholder="Email atau No. HP" class="w-full mt-1 bg-white border-2 border-black rounded-lg px-3 py-2 text-sm text-black focus:outline-none focus:border-black">
+                                <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-1" for="userEmail">Email / No. HP Akun <span class="text-red-600">*</span></label>
+                                <input type="text" id="userEmail" placeholder="Email atau No. HP" oninput="clearOrderError(this)" class="neo-input w-full px-3 py-2.5 text-sm font-bold text-black">
                             </div>
                             <div>
-                                <label class="text-xs text-black font-medium">Password Akun <span class="text-red-600">*</span></label>
-                                <input type="text" id="userPass" placeholder="Masukkan Password" class="w-full mt-1 bg-white border-2 border-black rounded-lg px-3 py-2 text-sm text-black focus:outline-none focus:border-black">
+                                <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-1" for="userPass">Password Akun <span class="text-red-600">*</span></label>
+                                <input type="text" id="userPass" placeholder="Masukkan Password" oninput="clearOrderError(this)" class="neo-input w-full px-3 py-2.5 text-sm font-bold text-black">
                             </div>
                             <div class="sm:col-span-2">
-                                <label class="text-xs text-black font-medium">Catatan Untuk Penjoki</label>
-                                <input type="text" id="userNote" placeholder="Cth: Jangan dimainkan jam 8 malam" class="w-full mt-1 bg-white border-2 border-black rounded-lg px-3 py-2 text-sm text-black focus:outline-none focus:border-black">
+                                <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-1" for="userNote">Catatan Untuk Penjoki</label>
+                                <input type="text" id="userNote" placeholder="Cth: Jangan dimainkan jam 8 malam" class="neo-input w-full px-3 py-2.5 text-sm font-bold text-black">
                             </div>
                         </div>
-                        <p class="text-[11px] text-[#e8890c] mt-4 bg-[#FFF3D1] p-2.5 rounded-lg border-2 border-black">
-                            <i class="fa-solid fa-circle-info mr-1"></i> Pastikan <strong>Verifikasi Sekunder (Perangkat Baru)</strong> dimatikan sementara, atau standby di WhatsApp untuk memberikan kode OTP kepada Admin Sean Joki.
+                        <p class="text-[11px] sm:text-xs text-black font-medium mt-4 bg-[#fff9eb] p-3 rounded-xl border-2 border-black leading-relaxed">
+                            <i class="fa-solid fa-circle-info mr-1 text-[#d97706]"></i> Pastikan <strong>Verifikasi Sekunder (Perangkat Baru)</strong> dimatikan sementara, atau standby di WhatsApp untuk memberikan kode OTP kepada Admin Sean Joki.
                         </p>
                     </div>
                 </div>
 
                 <!-- HALAMAN 2: JOKI GENDONG (MABAR RANK KE RANK) -->
-                <div id="sectionGendong" class="hidden space-y-6">
-                    <div class="glass-card rounded-2xl p-5 border-2 border-black">
-                        <div class="flex items-center gap-3 mb-6 border-b-2 border-black pb-4">
-                            <span class="w-8 h-8 rounded-lg bg-[#ffa500] text-black font-bold flex items-center justify-center">1</span>
-                            <div>
-                                <h2 class="text-lg font-bold text-black">Kalkulator Joki Gendong (Grandmaster - Glory)</h2>
-                                <p class="text-xs text-[#555555]">Main bareng penjoki dari rank saat ini sampai mencapai target rank tujuan tanpa memberikan password akun.</p>
+                <div id="sectionGendong" class="hidden space-y-4 sm:space-y-6">
+                    <div class="neo-card p-3.5 sm:p-6">
+                        <div class="flex items-center gap-2.5 sm:gap-3 mb-4 sm:mb-5">
+                            <div class="bg-[#faae2b] border-2 border-black font-mono-saweria font-bold rounded-lg w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shadow-[3px_3px_0px_#000] text-sm sm:text-lg shrink-0">1</div>
+                            <div class="min-w-0">
+                                <h2 class="text-[15px] sm:text-lg font-extrabold text-black leading-tight">Kalkulator Joki Gendong</h2>
+                                <p class="text-[11px] sm:text-xs text-gray-600 font-medium">Grandmaster – Glory • Main bareng tanpa password akun.</p>
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="bg-[#FFF8E1] p-4 rounded-xl border-2 border-black">
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-[#e8890c] mb-2"><i class="fa-solid fa-play mr-1"></i> Posisi Rank Saat Ini</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                            <div class="bg-[#fff9eb] p-3.5 sm:p-4 rounded-xl border-2 border-black shadow-[3px_3px_0px_#000]">
+                                <label class="block text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#d97706] mb-2.5"><i class="fa-solid fa-play mr-1"></i> Posisi Rank Saat Ini</label>
                                 <div class="space-y-3">
                                     <div>
-                                        <span class="text-xs text-[#555555]">Pilih Tier / Divisi</span>
-                                        <select id="gStartRank" onchange="handleRankChange('gStart')" class="w-full mt-1 bg-white border-2 border-black rounded-lg px-3 py-2.5 text-sm text-black focus:outline-none focus:border-black"></select>
+                                        <span class="text-[11px] sm:text-xs font-semibold text-gray-700">Pilih Tier / Divisi</span>
+                                        <select id="gStartRank" onchange="handleRankChange('gStart')" class="neo-input w-full mt-1 px-3 py-2.5 text-sm font-bold text-black"></select>
                                     </div>
                                     <div>
-                                        <span class="text-[11px] text-[#555555]" id="gStartStarLabel">Jumlah Bintang Saat Ini (0&#8288;-&#8288;5)</span>
-                                        <input type="number" id="gStartStar" value="1" min="0" max="5" oninput="calculateAll()" onchange="clampStarInput('gStart')" class="w-full mt-1 bg-white border-2 border-black rounded-lg px-3 py-2 text-sm text-black focus:outline-none focus:border-black">
+                                        <span class="text-[11px] font-semibold text-gray-700" id="gStartStarLabel">Jumlah Bintang Saat Ini (0&#8288;-&#8288;5)</span>
+                                        <input type="number" id="gStartStar" value="1" min="0" max="5" inputmode="numeric" oninput="handleStarInput('gStart')" onblur="clampStarInput('gStart')" class="neo-input w-full mt-1 px-3 py-2 text-sm font-mono-saweria font-bold text-black">
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="bg-[#FFF8E1] p-4 rounded-xl border-2 border-black">
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-600 mb-2"><i class="fa-solid fa-flag-checkered mr-1"></i> Target Rank Tujuan</label>
+                            <div class="bg-[#fff9eb] p-3.5 sm:p-4 rounded-xl border-2 border-black shadow-[3px_3px_0px_#000]">
+                                <label class="block text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-2.5"><i class="fa-solid fa-flag-checkered mr-1"></i> Target Rank Tujuan</label>
                                 <div class="space-y-3">
                                     <div>
-                                        <span class="text-xs text-[#555555]">Pilih Tier / Divisi</span>
-                                        <select id="gTargetRank" onchange="handleRankChange('gTarget')" class="w-full mt-1 bg-white border-2 border-black rounded-lg px-3 py-2.5 text-sm text-black focus:outline-none focus:border-black"></select>
+                                        <span class="text-[11px] sm:text-xs font-semibold text-gray-700">Pilih Tier / Divisi</span>
+                                        <select id="gTargetRank" onchange="handleRankChange('gTarget')" class="neo-input w-full mt-1 px-3 py-2.5 text-sm font-bold text-black"></select>
                                     </div>
                                     <div>
-                                        <span class="text-[11px] text-[#555555]" id="gTargetStarLabel">Target Bintang (0&#8288;-&#8288;5)</span>
-                                        <input type="number" id="gTargetStar" value="5" min="0" max="5" oninput="calculateAll()" onchange="clampStarInput('gTarget')" class="w-full mt-1 bg-white border-2 border-black rounded-lg px-3 py-2 text-sm text-black focus:outline-none focus:border-black">
+                                        <span class="text-[11px] font-semibold text-gray-700" id="gTargetStarLabel">Target Bintang (0&#8288;-&#8288;5)</span>
+                                        <input type="number" id="gTargetStar" value="5" min="0" max="5" inputmode="numeric" oninput="handleStarInput('gTarget')" onblur="clampStarInput('gTarget')" class="neo-input w-full mt-1 px-3 py-2 text-sm font-mono-saweria font-bold text-black">
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div id="calcAlertGendong" class="hidden mt-4 p-3 rounded-lg bg-[#FEE2E2] border-2 border-black text-red-700 text-xs flex items-center gap-2">
-                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        <div id="calcAlertGendong" class="hidden mt-4 p-3 rounded-xl bg-[#FEE2E2] border-2 border-black text-red-700 text-xs font-bold flex items-center gap-2 shadow-[3px_3px_0px_#000]">
+                            <i class="fa-solid fa-triangle-exclamation shrink-0"></i>
                             <span>Rank Tujuan harus lebih tinggi dari Rank Saat Ini!</span>
                         </div>
 
-                        <div class="mt-4 p-4 rounded-xl bg-[#FFF3D1] border-2 border-black flex flex-wrap items-center justify-between gap-4">
+                        <div class="mt-4 p-3.5 sm:p-4 rounded-xl bg-[#faae2b]/25 border-2 border-black flex items-center justify-between gap-3">
                             <div>
-                                <span class="text-xs text-[#555555] block">Total Bintang Gendong:</span>
-                                <span id="genTotalStarsDisplay" class="text-xl font-bold text-[#e8890c]">0 Bintang</span>
+                                <span class="text-[11px] sm:text-xs text-gray-700 font-semibold block">Total Bintang Gendong:</span>
+                                <span id="genTotalStarsDisplay" class="font-mono-saweria text-lg sm:text-xl font-extrabold text-black">0 Bintang</span>
                             </div>
                             <div class="text-right">
-                                <span class="text-xs text-[#555555] block">Estimasi Durasi Mabar:</span>
-                                <span id="genEstTimeDisplay" class="text-sm font-semibold text-black">± 1 - 2 Jam</span>
+                                <span class="text-[11px] sm:text-xs text-gray-700 font-semibold block">Estimasi Durasi Mabar:</span>
+                                <span id="genEstTimeDisplay" class="text-xs sm:text-sm font-extrabold text-black">± 1 - 2 Jam</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="glass-card rounded-2xl p-5 border-2 border-black">
-                        <div class="flex items-center justify-between mb-6 border-b-2 border-black pb-4">
-                            <div class="flex items-center gap-3">
-                                <span class="w-8 h-8 rounded-lg bg-[#ffa500] text-black font-bold flex items-center justify-center">2</span>
-                                <h2 class="text-lg font-bold text-black">Data Mabar (Tanpa Login Akun)</h2>
+                    <div class="neo-card p-3.5 sm:p-6">
+                        <div class="flex items-center justify-between gap-2 mb-4 sm:mb-5">
+                            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                                <div class="bg-[#8bd3dd] border-2 border-black font-mono-saweria font-bold rounded-lg w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shadow-[3px_3px_0px_#000] text-sm sm:text-lg shrink-0">2</div>
+                                <h2 class="text-[15px] sm:text-lg font-extrabold text-black leading-tight">Data Mabar</h2>
                             </div>
-                            <span class="text-xs bg-[#DBEAFE] text-indigo-800 px-2.5 py-1 rounded-full border-2 border-black font-semibold">🔒 100% Tanpa Password</span>
+                            <span class="text-[10px] sm:text-xs bg-[#DBEAFE] text-indigo-900 px-2 sm:px-2.5 py-1 rounded-lg border-2 border-black font-extrabold whitespace-nowrap shrink-0 shadow-[2px_2px_0px_#000]">🔒 Tanpa Password</span>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                             <div class="sm:col-span-2">
-                                <div class="grid grid-cols-2 gap-3">
+                                <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
                                     <div>
-                                        <label class="text-xs text-black font-medium">User ID Kamu <span class="text-red-600">*</span></label>
-                                        <input type="text" id="gUserId" inputmode="numeric" placeholder="Cth: 12345678" class="w-full mt-1 bg-white border-2 border-black rounded-lg px-3 py-2 text-sm text-black focus:outline-none focus:border-black">
+                                        <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-1" for="gUserId">User ID Kamu <span class="text-red-600">*</span></label>
+                                        <input type="text" id="gUserId" inputmode="numeric" placeholder="Cth: 12345678" oninput="clearOrderError(this)" class="neo-input w-full px-3 py-2.5 text-sm font-mono-saweria font-bold text-black">
                                     </div>
                                     <div>
-                                        <label class="text-xs text-black font-medium">Server Kamu <span class="text-red-600">*</span></label>
-                                        <input type="text" id="gUserServer" inputmode="numeric" placeholder="Cth: 2123" class="w-full mt-1 bg-white border-2 border-black rounded-lg px-3 py-2 text-sm text-black focus:outline-none focus:border-black">
+                                        <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-1" for="gUserServer">Server Kamu <span class="text-red-600">*</span></label>
+                                        <input type="text" id="gUserServer" inputmode="numeric" placeholder="Cth: 2123" oninput="clearOrderError(this)" class="neo-input w-full px-3 py-2.5 text-sm font-mono-saweria font-bold text-black">
                                     </div>
                                 </div>
-                                <p class="text-[11px] text-[#555555] mt-1.5">Lihat di profil ML: angka sebelum kurung adalah User ID, angka di dalam kurung adalah Server.</p>
-                                <div class="flex items-center gap-3 mt-2">
-                                    <button type="button" id="gBtnCheckNick" onclick="checkNickname('g')" class="bg-[#ffa500] hover:bg-[#ffb020] text-black font-bold px-4 py-2 rounded-lg border-2 border-black shadow-[3px_3px_0_#000] text-xs sm:text-sm flex-none">Cek Nickname</button>
-                                    <span id="gNickStatus" class="text-xs font-semibold text-[#555555]"></span>
+                                <p class="text-[11px] text-gray-600 font-medium mt-1.5">Lihat di profil ML: angka sebelum kurung adalah User ID, angka di dalam kurung adalah Server.</p>
+                                <div class="flex flex-wrap items-center gap-2.5 mt-2.5">
+                                    <button type="button" id="gBtnCheckNick" onclick="checkNickname('g')" class="neo-btn bg-[#faae2b] hover:bg-[#f5a00d] text-black font-extrabold px-4 py-2 text-xs sm:text-sm shrink-0">Cek Nickname</button>
+                                    <span id="gNickStatus" class="text-xs font-semibold text-gray-600"></span>
                                 </div>
                                 <div class="mt-3">
-                                    <label class="text-xs text-black font-medium">Nickname Kamu <span class="text-red-600">*</span></label>
-                                    <input type="text" id="gUserNick" readonly placeholder="Nickname otomatis terisi setelah Cek Nickname" class="w-full mt-1 bg-white border-2 border-black rounded-lg px-3 py-2 text-sm text-black focus:outline-none focus:border-black">
+                                    <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-1" for="gUserNick">Nickname Kamu <span class="text-red-600">*</span></label>
+                                    <input type="text" id="gUserNick" readonly placeholder="Otomatis terisi setelah Cek Nickname" oninput="clearOrderError(this)" class="neo-input w-full px-3 py-2.5 text-sm font-bold text-black">
                                 </div>
                             </div>
                             <div>
-                                <label class="text-xs text-black font-medium">Role Kamu Saat Mabar</label>
-                                <select id="gUserRole" class="w-full mt-1 bg-white border-2 border-black rounded-lg px-3 py-2.5 text-sm text-black focus:outline-none focus:border-black">
+                                <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-1" for="gUserRole">Role Kamu Saat Mabar</label>
+                                <select id="gUserRole" class="neo-input w-full px-3 py-2.5 text-sm font-bold text-black">
                                     <option value="Roamer">Roamer</option>
                                     <option value="Midlaner">Midlaner</option>
                                     <option value="EXP Laner">EXP Laner</option>
                                     <option value="Goldlaner">Goldlaner</option>
                                     <option value="Jungler">Jungler</option>
-                                    <option value="Fleksibel / Bebas">Fleksibel (Mengikuti Arahan Penjoki)</option>
+                                    <option value="Fleksibel / Bebas">Fleksibel (Ikut Penjoki)</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="text-xs text-black font-medium">Jadwal / Jam Main <span class="text-red-600">*</span></label>
-                                <input type="text" id="gSchedule" placeholder="Cth: Gas Sekarang / Malam ini jam 20:00" class="w-full mt-1 bg-white border-2 border-black rounded-lg px-3 py-2.5 text-sm text-black focus:outline-none focus:border-black">
+                                <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-1" for="gSchedule">Jadwal / Jam Main <span class="text-red-600">*</span></label>
+                                <input type="text" id="gSchedule" placeholder="Cth: Gas sekarang / Jam 20:00" oninput="clearOrderError(this)" class="neo-input w-full px-3 py-2.5 text-sm font-bold text-black">
                             </div>
-                            <div>
-                                <label class="text-xs text-black font-medium">Catatan Tambahan Untuk Penjoki</label>
-                                <input type="text" id="gUserNote" placeholder="Cth: Penjokinya pakai hero Assassin/Hyper ya bang" class="w-full mt-1 bg-white border-2 border-black rounded-lg px-3 py-2.5 text-sm text-black focus:outline-none focus:border-black">
+                            <div class="sm:col-span-2">
+                                <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-1" for="gUserNote">Catatan Tambahan Untuk Penjoki</label>
+                                <input type="text" id="gUserNote" placeholder="Cth: Penjokinya pakai hero Assassin/Hyper ya bang" class="neo-input w-full px-3 py-2.5 text-sm font-bold text-black">
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- STEP 3: METODE PEMBAYARAN MANUAL -->
-                <div id="customerPaymentSection" class="glass-card rounded-2xl p-5">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-6 border-b-2 border-black pb-4">
-                        <div class="flex items-center gap-3">
-                            <span class="w-8 h-8 rounded-lg bg-[#ffa500] text-black font-bold flex items-center justify-center">3</span>
-                            <h2 class="text-lg font-bold text-black">Pilih Pembayaran (Transfer Manual)</h2>
+                <div id="customerPaymentSection" class="neo-card p-3.5 sm:p-6">
+                    <div class="flex items-center justify-between gap-2 mb-4 sm:mb-5">
+                        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                            <div class="bg-[#f582ae] border-2 border-black font-mono-saweria font-bold rounded-lg w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shadow-[3px_3px_0px_#000] text-sm sm:text-lg shrink-0">3</div>
+                            <h2 class="text-[15px] sm:text-lg font-extrabold text-black leading-tight">Metode Pembayaran</h2>
                         </div>
-                        <span class="text-xs bg-[#DCFCE7] text-emerald-600 px-2.5 py-1 rounded-full border-2 border-black font-medium whitespace-nowrap">Bebas Biaya Admin</span>
+                        <span class="px-2 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold bg-[#fff9eb] text-black border-2 border-black shadow-[2px_2px_0px_#000] whitespace-nowrap shrink-0">✨ Bebas Admin</span>
                     </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="paymentMethodsContainer"></div>
-                    <div id="manualPaymentInfo" class="mt-5 bg-[#FFF8E1] border-2 border-black rounded-xl p-4"></div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="paymentMethodsContainer"></div>
+                    <div id="manualPaymentInfo" class="mt-4 bg-[#fff9eb] border-2 border-black rounded-xl p-3.5 sm:p-4 shadow-[3px_3px_0px_#000]"></div>
                 </div>
 
                 <!-- DAFTAR HARGA PER BINTANG -->
-                <div id="daftar-harga" class="glass-card rounded-2xl p-5 space-y-6">
+                <div id="daftar-harga" class="neo-card p-3.5 sm:p-6 space-y-5">
                     <div>
-                        <h3 class="text-base font-bold text-black mb-3 flex items-center gap-2"><i class="fa-solid fa-bolt text-[#e8890c]"></i> Daftar Harga Joki Rank (Login) / Bintang</h3>
-                                                <div id="priceGridRegular" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-center"></div>
+                        <div class="inline-flex items-center gap-1.5 bg-[#faae2b] border-2 border-black px-2.5 py-0.5 rounded-md text-[11px] sm:text-xs font-extrabold mb-3 shadow-[2px_2px_0px_#000]">
+                            <i class="fa-solid fa-bolt"></i> HARGA JOKI RANK / BINTANG
+                        </div>
+                        <div id="priceGridRegular" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-center"></div>
                     </div>
-                    <div class="border-t-2 border-black pt-5">
-                        <h3 class="text-base font-bold text-black mb-3 flex items-center gap-2"><i class="fa-solid fa-users text-[#e8890c]"></i> Daftar Harga Joki Gendong (Mabar) / Bintang</h3>
-                                                <div id="priceGridGendong" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-center"></div>
+                    <div class="border-t-2 border-dashed border-black/30 pt-4">
+                        <div class="inline-flex items-center gap-1.5 bg-[#f582ae] border-2 border-black px-2.5 py-0.5 rounded-md text-[11px] sm:text-xs font-extrabold mb-3 shadow-[2px_2px_0px_#000]">
+                            <i class="fa-solid fa-users"></i> HARGA JOKI GENDONG / BINTANG
+                        </div>
+                        <div id="priceGridGendong" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-center"></div>
                     </div>
                 </div>
 
             </div>
 
-            <!-- KOLOM KANAN -->
-            <div>
-                <!-- BOX 1: RINGKASAN ORDER CUSTOMER -->
-                <div id="customerSummaryCard" class="glass-card rounded-2xl p-5 border-2 border-black">
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-lg font-bold text-black flex items-center gap-2"><i class="fa-solid fa-receipt text-[#e8890c]"></i> Ringkasan Order</h2>
-                        <span id="summaryServiceBadge" class="text-[11px] font-bold bg-[#FFF3D1] text-[#e8890c] px-2.5 py-0.5 rounded-full border-2 border-black">Joki Rank</span>
+            <!-- KOLOM KANAN: RINGKASAN ORDER (STICKY DI DESKTOP) -->
+            <div class="lg:col-span-1 lg:sticky lg:top-6">
+                <div id="customerSummaryCard" class="neo-card bg-[#fff9eb] p-4 sm:p-5">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <h2 class="text-base sm:text-lg font-extrabold text-black flex items-center gap-2">
+                            <i class="fa-solid fa-receipt text-[#d97706]"></i> Ringkasan Order
+                        </h2>
+                        <span id="summaryServiceBadge" class="text-[10px] sm:text-[11px] font-extrabold bg-[#faae2b] text-black px-2.5 py-0.5 rounded-md border-2 border-black shadow-[2px_2px_0px_#000] whitespace-nowrap">Joki Rank</span>
                     </div>
 
-                    <div class="mb-5">
-                        <label class="text-xs text-black font-medium">Nomor WhatsApp Aktif <span class="text-red-600">*</span></label>
-                        <div class="relative mt-1">
-                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-[#555555]"><i class="fa-brands fa-whatsapp text-emerald-600"></i></span>
-                            <input type="number" id="buyerWa" placeholder="08123456789" class="w-full bg-white border-2 border-black rounded-lg pl-9 pr-3 py-2.5 text-sm text-black focus:outline-none focus:border-black">
+                    <div class="mb-4">
+                        <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-1" for="buyerWa">Nomor WhatsApp Aktif <span class="text-red-600">*</span></label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-emerald-600"><i class="fa-brands fa-whatsapp text-base"></i></span>
+                            <input type="tel" inputmode="numeric" id="buyerWa" autocomplete="tel" placeholder="Contoh: 081234567890" oninput="this.value=this.value.replace(/[^0-9]/g,''); clearOrderError(this);" class="neo-input w-full pl-9 pr-3 py-2.5 text-sm font-mono-saweria font-bold text-black">
                         </div>
                     </div>
 
-                    <div class="bg-[#FFF8E1] rounded-xl p-4 space-y-3 text-sm border-2 border-black">
-                        <div class="flex justify-between"><span class="text-[#555555]">Layanan:</span><span id="summaryServiceType" class="font-semibold text-black text-right">Joki Rank (Login)</span></div>
-                        <div class="flex justify-between"><span class="text-[#555555]" id="summaryRow1Label">Rank Awal:</span><span id="summaryRow1Val" class="font-semibold text-black text-right">-</span></div>
-                        <div class="flex justify-between"><span class="text-[#555555]" id="summaryRow2Label">Rank Tujuan:</span><span id="summaryRow2Val" class="font-semibold text-emerald-600 text-right">-</span></div>
-                        <div class="flex justify-between"><span class="text-[#555555]">Jumlah Bintang:</span><span id="summaryStars" class="font-semibold text-[#e8890c]">0 ⭐</span></div>
-                        <div class="flex justify-between"><span class="text-[#555555]">Transfer Via:</span><span id="summaryPayment" class="font-semibold text-black">-</span></div>
-                        <div class="border-t-2 border-black pt-3 flex justify-between items-center">
-                            <span class="font-bold text-black">Total Transfer:</span>
-                            <span id="summaryTotal" class="font-gaming text-xl font-extrabold text-[#e8890c]">Rp 0</span>
+                    <div class="bg-white rounded-xl p-3.5 sm:p-4 space-y-2.5 text-xs sm:text-sm border-2 border-black shadow-[3px_3px_0px_#000]">
+                        <div class="flex justify-between gap-2"><span class="text-gray-600 font-medium">Layanan:</span><span id="summaryServiceType" class="font-extrabold text-black text-right">Joki Rank (Login)</span></div>
+                        <div class="flex justify-between gap-2"><span class="text-gray-600 font-medium" id="summaryRow1Label">Rank Awal:</span><span id="summaryRow1Val" class="font-bold text-black text-right">-</span></div>
+                        <div class="flex justify-between gap-2"><span class="text-gray-600 font-medium" id="summaryRow2Label">Rank Tujuan:</span><span id="summaryRow2Val" class="font-bold text-emerald-700 text-right">-</span></div>
+                        <div class="flex justify-between gap-2"><span class="text-gray-600 font-medium">Jumlah Bintang:</span><span id="summaryStars" class="font-mono-saweria font-bold text-[#d97706]">0 ⭐</span></div>
+                        <div class="flex justify-between gap-2"><span class="text-gray-600 font-medium">Transfer Via:</span><span id="summaryPayment" class="font-bold text-black">-</span></div>
+                        <div id="summaryInvalidNote" class="hidden text-[11px] font-bold text-red-700 bg-[#FEE2E2] border border-red-400 rounded-lg px-2.5 py-1.5">
+                            <i class="fa-solid fa-triangle-exclamation mr-1"></i> Target rank harus lebih tinggi dari rank awal.
+                        </div>
+                        <div class="border-t-2 border-dashed border-black pt-2.5 flex justify-between items-center gap-2">
+                            <span class="font-extrabold text-black">Total Transfer:</span>
+                            <span id="summaryTotal" class="font-mono-saweria text-base sm:text-lg font-extrabold bg-[#faae2b] px-2.5 py-0.5 rounded border border-black text-black">Rp 0</span>
                         </div>
                     </div>
 
-                    <button onclick="processOrder()" class="w-full mt-6 bg-[#ffa500] hover:bg-[#ffb020] text-black font-extrabold py-3.5 rounded-xl border-2 border-black shadow-[5px_5px_0_#000] transition transform active:scale-95 flex items-center justify-center gap-2">
+                    <!-- INLINE VALIDATION ERROR BOX (Pengganti window.alert) -->
+                    <div id="orderErrorBox" class="hidden mt-3.5 p-3 rounded-xl bg-[#FEE2E2] border-2 border-black text-red-700 text-xs font-bold flex items-start gap-2 shadow-[3px_3px_0px_#000]">
+                        <i class="fa-solid fa-circle-exclamation mt-0.5 shrink-0"></i>
+                        <span id="orderErrorText"></span>
+                    </div>
+
+                    <button type="button" onclick="processOrder()" class="neo-btn w-full mt-4 bg-[#faae2b] hover:bg-[#f5a00d] text-black font-extrabold py-3.5 text-sm flex items-center justify-center gap-2">
                         <i class="fa-solid fa-bolt"></i> LANJUT PEMBAYARAN
                     </button>
-                    <p class="text-[11px] text-center text-[#555555] mt-3"><i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i> Garansi Amanah 100% Bersama Sean Joki</p>
+                    <p class="text-[11px] text-center text-gray-700 font-semibold mt-3"><i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i> Garansi Amanah 100% Bersama Sean Joki</p>
                 </div>
-
             </div>
 
         </div>
     </main>
 
     <!-- MODAL INSTRUKSI TRANSFER MANUAL -->
-    <div id="invoiceModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white border-2 border-black rounded-2xl max-w-md w-full p-6 shadow-[6px_6px_0_#000] my-8">
-            <div class="text-center border-b-2 border-black pb-3">
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FFF3D1] text-[#e8890c] border-2 border-black">MENUNGGU PEMBAYARAN</span>
-                <h3 class="text-lg font-bold text-black mt-2">Instruksi Transfer Manual</h3>
-                <p id="modalInvNumber" class="text-xs text-[#555555] font-space-mono mt-0.5">#INV-SJ0001</p>
+    <div id="invoiceModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-[#fff9eb] border-t-[3px] sm:border-[3px] border-black rounded-t-2xl sm:rounded-2xl max-w-md md:max-w-2xl w-full max-h-[92vh] sm:max-h-[90vh] overflow-y-auto p-4 sm:p-6 shadow-[6px_6px_0px_#000]">
+            <div class="flex items-start justify-between gap-2 pb-3 border-b-2 border-black">
+                <div class="min-w-0">
+                    <h3 class="text-base sm:text-lg font-extrabold text-black">Instruksi Transfer Manual</h3>
+                    <p id="modalInvNumber" class="text-xs text-gray-600 font-mono-saweria font-bold mt-0.5">#INV-SJ0001</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-md text-[10px] sm:text-[11px] font-extrabold bg-[#faae2b] text-black border-2 border-black whitespace-nowrap shrink-0">MENUNGGU BAYAR</span>
             </div>
-            <div id="modalPaymentBox" class="my-4 bg-white p-4 rounded-xl border-2 border-black text-center"></div>
-            <div class="space-y-2 text-xs bg-white p-3.5 rounded-xl border-2 border-black" id="modalDetails"></div>
-            <div class="mt-4 p-3 rounded-lg bg-[#DCFCE7] border-2 border-black text-[11px] text-emerald-700 leading-relaxed">
-                <i class="fa-solid fa-circle-check mr-1"></i> <strong>Langkah Terakhir:</strong> Silakan transfer sesuai nominal di atas, lalu klik tombol di bawah untuk mengirim <strong>Bukti Transfer (Screenshot)</strong> ke WhatsApp Admin Sean Joki.
+            <div class="md:grid md:grid-cols-2 md:gap-5 md:items-start mt-4">
+                <div class="space-y-2 text-xs sm:text-sm bg-white p-3.5 sm:p-4 rounded-xl border-2 border-black shadow-[3px_3px_0px_#000]" id="modalDetails"></div>
+                <div>
+                    <div id="modalPaymentBox" class="mt-4 md:mt-0 bg-white p-3.5 sm:p-4 rounded-xl border-2 border-black text-center shadow-[3px_3px_0px_#000]"></div>
+                    <div class="mt-3 p-3 rounded-xl bg-[#DCFCE7] border-2 border-black text-[11px] sm:text-xs text-emerald-900 font-medium leading-relaxed">
+                        <i class="fa-solid fa-circle-check mr-1 text-emerald-700"></i> <strong>Langkah Terakhir:</strong> Silakan transfer sesuai nominal di atas, lalu klik tombol di bawah untuk mengirim <strong>Bukti Transfer (Screenshot)</strong> ke WhatsApp Admin Sean Joki.
+                    </div>
+                </div>
             </div>
-            <div class="flex gap-3 mt-5">
-                <button onclick="closeModal()" class="w-1/3 py-2.5 rounded-xl bg-white hover:bg-[#FFF8E1] text-xs font-semibold text-black border-2 border-black">Kembali</button>
-                <button onclick="sendToWhatsApp()" class="w-2/3 py-2.5 rounded-xl border-2 border-black bg-emerald-500 hover:bg-emerald-600 text-black text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-[5px_5px_0_#000] ">
+            <div class="flex gap-3 mt-4 sticky bottom-0 bg-[#fff9eb] pt-2 -mb-1">
+                <button type="button" onclick="closeModal()" class="neo-btn flex-1 py-2.5 bg-white hover:bg-gray-100 text-xs font-extrabold text-black">Kembali</button>
+                <button type="button" onclick="sendToWhatsApp()" class="neo-btn flex-[2] py-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-black text-xs font-extrabold flex items-center justify-center gap-1.5">
                     <i class="fa-brands fa-whatsapp text-base"></i> Kirim Bukti Transfer
                 </button>
             </div>
@@ -400,20 +500,21 @@
     </div>
 
     <!-- TOAST NOTIFIKASI -->
-    <div id="copyToast" class="fixed bottom-5 right-5 z-50 hidden bg-emerald-500 text-black border-2 border-black px-4 py-2.5 rounded-xl font-bold text-xs shadow-[5px_5px_0_#000] flex items-center gap-2">
-        <i class="fa-solid fa-check-circle"></i> <span id="copyToastText">Berhasil disalin!</span>
+    <div id="copyToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-black text-white border-2 border-white px-4 py-2.5 rounded-full font-bold text-xs shadow-lg flex items-center gap-2 whitespace-nowrap">
+        <i class="fa-solid fa-check-circle text-[#faae2b]"></i> <span id="copyToastText">Berhasil disalin!</span>
     </div>
 
     <!-- FOOTER -->
-    <footer class="border-t-2 border-black py-6 text-center text-xs text-[#555555] mt-8">
-        <p>© 2026 SEAN JOKI — Layanan Joki Rank & Joki Gendong Mobile Legends Terpercaya.</p>
+    <footer class="max-w-5xl w-full mx-auto px-3 sm:px-4 mt-6 sm:mt-12 pb-8 sm:pb-12">
+        <div class="neo-card bg-white p-3.5 sm:p-5 text-center font-mono-saweria text-[11px] sm:text-xs">
+            <p class="font-bold text-black">Dibuat oleh <b>Sean Joki</b> &copy; 2026</p>
+            <p class="text-gray-600 mt-1">Layanan Joki Rank &amp; Joki Gendong MLBB<span class="hidden sm:inline"> • </span><br class="sm:hidden">100% Amanah &amp; Terpercaya</p>
+        </div>
     </footer>
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
         const ADMIN_WA = "6281268428112";
-
-
 
         const MANUAL_PAYMENTS = [
             {
@@ -424,7 +525,7 @@
                 holder: 'Apps Premium',
                 qrisImage: 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=00020101021126610014COM.GO-JEK.WWW01189360091432699956990210G2699956990303UMI51440014ID.CO.QRIS.WWW0215ID10232677986360303UMI5204581253033605802ID5925Apps Premium, Jl. Sail Gg6009PEKANBARU61052814162070703A016304F9DE',
                 badge: 'Semua Aplikasi',
-                color: 'text-[#e8890c]'
+                color: 'text-black'
             }
         ];
 
@@ -432,12 +533,18 @@
         const DEFAULT_PRICE_GENDONG = { GM: 2000, EPIC: 3000, LEGEND: 4000, MYTHIC: 6000, HONOR: 7000, GLORY: 8000 };
         let PRICE_REGULAR = { ...DEFAULT_PRICE_REGULAR };
         let PRICE_GENDONG = { ...DEFAULT_PRICE_GENDONG };
-        // Harga bisa diubah dari admin.html; tersimpan di Firebase yang sama
-        // seperti dulu. Kalau gagal dimuat, harga awal di atas yang dipakai.
+
         const CLOUD_DB_URL = "https://dolphinjoki-default-rtdb.asia-southeast1.firebasedatabase.app";
         const PRICES_DB_PATH = 'seanjoki_prices';
         const TIER_KEYS = ['GM', 'EPIC', 'LEGEND', 'MYTHIC', 'HONOR', 'GLORY'];
-        const TILE_META = [{"label": "Grandmaster", "labelCls": "text-[11px] whitespace-nowrap text-[#555555] block", "priceCls": "text-sm font-bold text-black"}, {"label": "Epic", "labelCls": "text-[11px] whitespace-nowrap text-emerald-600 block", "priceCls": "text-sm font-bold text-black"}, {"label": "Legend", "labelCls": "text-[11px] whitespace-nowrap text-[#e8890c] block", "priceCls": "text-sm font-bold text-black"}, {"label": "Mythic (1-24)", "labelCls": "text-[11px] whitespace-nowrap text-purple-700 block", "priceCls": "text-sm font-bold text-black"}, {"label": "Honor (25-49)", "labelCls": "text-[11px] whitespace-nowrap text-sky-700 block", "priceCls": "text-sm font-bold text-black"}, {"label": "Glory (50-99)", "labelCls": "text-[11px] whitespace-nowrap text-red-600 block", "priceCls": "text-sm font-bold text-black"}];
+        const TILE_META = [
+            { "label": "Grandmaster", "labelCls": "text-[11px] whitespace-nowrap font-bold text-gray-600 block", "priceCls": "font-mono-saweria text-xs sm:text-sm font-extrabold text-black mt-0.5 block" },
+            { "label": "Epic", "labelCls": "text-[11px] whitespace-nowrap font-bold text-emerald-700 block", "priceCls": "font-mono-saweria text-xs sm:text-sm font-extrabold text-black mt-0.5 block" },
+            { "label": "Legend", "labelCls": "text-[11px] whitespace-nowrap font-bold text-[#d97706] block", "priceCls": "font-mono-saweria text-xs sm:text-sm font-extrabold text-black mt-0.5 block" },
+            { "label": "Mythic (1-24)", "labelCls": "text-[11px] whitespace-nowrap font-bold text-purple-700 block", "priceCls": "font-mono-saweria text-xs sm:text-sm font-extrabold text-black mt-0.5 block" },
+            { "label": "Honor (25-49)", "labelCls": "text-[11px] whitespace-nowrap font-bold text-sky-700 block", "priceCls": "font-mono-saweria text-xs sm:text-sm font-extrabold text-black mt-0.5 block" },
+            { "label": "Glory (50-99)", "labelCls": "text-[11px] whitespace-nowrap font-bold text-red-600 block", "priceCls": "font-mono-saweria text-xs sm:text-sm font-extrabold text-black mt-0.5 block" }
+        ];
 
         function validPriceTable(t) {
             return t && typeof t === 'object' && TIER_KEYS.every(k => Number.isInteger(t[k]) && t[k] > 0);
@@ -454,7 +561,7 @@
                 grid.innerHTML = TIER_KEYS.map((key, i) => {
                     const meta = TILE_META[i];
                     const rp = 'Rp ' + prices[key].toLocaleString('id-ID');
-                    return '<div class="bg-[#FFF8E1] p-2 rounded-xl border-2 border-black"><span class="' + meta.labelCls + '">' + meta.label + '</span><span class="' + meta.priceCls + '">' + rp + '</span></div>';
+                    return '<div class="bg-[#fff9eb] p-2.5 rounded-xl border-2 border-black shadow-[2px_2px_0px_#000]"><span class="' + meta.labelCls + '">' + meta.label + '</span><span class="' + meta.priceCls + '">' + rp + '</span></div>';
                 }).join('');
             });
         }
@@ -472,7 +579,6 @@
                 calculateAll();
             } catch (e) { /* tetap pakai harga awal */ }
         }
-
 
         const TIER_LABELS = {
             GM: 'Grandmaster', EPIC: 'Epic', LEGEND: 'Legend',
@@ -501,15 +607,17 @@
         ];
 
         let activePage = 'regular';
-
         let selectedPaymentObj = MANUAL_PAYMENTS[0];
         let currentBasePrice = 0;
         let currentTotalStars = 0;
         let currentInvoice = "";
 
-
         function formatRupiah(num) {
             return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num);
+        }
+
+        function escapeHtml(s) {
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         }
 
         function showToast(message) {
@@ -522,6 +630,24 @@
         function copyText(text, label) {
             navigator.clipboard.writeText(text);
             showToast(`${label} berhasil disalin!`);
+        }
+
+        function showOrderError(msg, focusEl) {
+            const box = document.getElementById('orderErrorBox');
+            document.getElementById('orderErrorText').innerText = msg;
+            box.classList.remove('hidden');
+            document.querySelectorAll('.input-invalid').forEach(el => el.classList.remove('input-invalid'));
+            if (focusEl) {
+                focusEl.classList.add('input-invalid');
+                focusEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                focusEl.focus({ preventScroll: true });
+            }
+        }
+
+        function clearOrderError(el) {
+            if (el) el.classList.remove('input-invalid');
+            const box = document.getElementById('orderErrorBox');
+            if (box) box.classList.add('hidden');
         }
 
         window.onload = function() {
@@ -553,6 +679,7 @@
         // =====================================================
         function switchServicePage(page) {
             activePage = page;
+            clearOrderError();
 
             document.getElementById('sectionRegular').classList.toggle('hidden', page !== 'regular');
             document.getElementById('sectionGendong').classList.toggle('hidden', page !== 'gendong');
@@ -560,19 +687,21 @@
             document.getElementById('tabBtnRegular').classList.toggle('active', page === 'regular');
             document.getElementById('tabBtnGendong').classList.toggle('active', page === 'gendong');
 
-            const _nr = document.getElementById('navRegular'); if (_nr) _nr.className = page === 'regular' ? "text-[#e8890c] font-bold transition" : "text-black hover:text-[#e8890c] transition";
-            const _ng = document.getElementById('navGendong'); if (_ng) _ng.className = page === 'gendong' ? "text-[#e8890c] font-bold transition flex items-center gap-1.5" : "text-black hover:text-[#e8890c] transition flex items-center gap-1.5";
+            const descRegular = "Melayani dari tier Grandmaster hingga Mythical Glory! 100% Amanah, Privasi Terjaga, Bonus Savage & Maniac, dan Winrate dijamin naik drastis.";
+            const descGendong = "Tidak perlu kasih email & password! Pilih posisi rank awal hingga target rank tujuanmu dan main bareng penjoki Ex-Immortal kami.";
 
             if (page === 'gendong') {
-                document.getElementById('heroBadge').innerText = "🔥 MODE JOKI GENDONG — MABAR TANPA LOGIN AKUN";
-                document.getElementById('heroTitle').innerHTML = `MABAR PUSH RANK BARENG PENJOKI <span class="text-[#e8890c]">SEAN JOKI</span>`;
-                document.getElementById('heroDesc').innerText = "Tidak perlu kasih email & password! Pilih posisi rank awal hingga target rank tujuanmu dan main bareng penjoki Ex-Immortal kami.";
+                document.getElementById('heroBadge').innerText = "🔥 JOKI GENDONG • TANPA LOGIN";
+                document.getElementById('heroTitle').innerText = "Mabar Push Rank Bareng Penjoki Sean Joki";
+                document.getElementById('heroDesc').innerText = descGendong;
+                document.getElementById('heroDescMobile').innerText = descGendong;
                 document.getElementById('summaryServiceBadge').innerText = "Joki Gendong";
                 document.getElementById('summaryServiceType').innerText = "Joki Gendong (Mabar)";
             } else {
-                document.getElementById('heroBadge').innerText = "⚡ SEAN JOKI PROSES CEPAT 1x24 JAM";
-                document.getElementById('heroTitle').innerHTML = `PUSH RANK TANPA PUSING BERSAMA TIM <span class="text-[#e8890c]">SEAN JOKI</span>`;
-                document.getElementById('heroDesc').innerText = "Melayani dari tier Grandmaster hingga Mythical Glory! 100% Amanah, Privasi Terjaga, Bonus Savage & Maniac, dan Winrate dijamin naik drastis.";
+                document.getElementById('heroBadge').innerText = "⚡ PROSES CEPAT 1x24 JAM";
+                document.getElementById('heroTitle').innerText = "Push Rank Tanpa Pusing Bersama Tim Sean Joki";
+                document.getElementById('heroDesc').innerText = descRegular;
+                document.getElementById('heroDescMobile').innerText = descRegular;
                 document.getElementById('summaryServiceBadge').innerText = "Joki Rank";
                 document.getElementById('summaryServiceType').innerText = "Joki Rank (Login)";
             }
@@ -591,6 +720,28 @@
             starInput.value = prefix.toLowerCase().includes('target') ? selectedRank.defTarget : selectedRank.defStart;
             starLabel.innerText = selectedRank.label;
 
+            clearOrderError();
+            calculateAll();
+        }
+
+        function handleStarInput(prefix) {
+            const rankIndex = document.getElementById(prefix + 'Rank').value;
+            const starInput = document.getElementById(prefix + 'Star');
+            const selectedRank = RANKS[rankIndex];
+            const raw = String(starInput.value || '').trim();
+
+            if (raw === '') {
+                calculateAll();
+                return;
+            }
+
+            let val = parseInt(raw, 10);
+            if (isNaN(val) || val < 0) {
+                starInput.value = selectedRank.minStar;
+            } else if (val > selectedRank.maxStar) {
+                starInput.value = selectedRank.maxStar;
+            }
+            clearOrderError();
             calculateAll();
         }
 
@@ -598,10 +749,11 @@
             const rankIndex = document.getElementById(prefix + 'Rank').value;
             const starInput = document.getElementById(prefix + 'Star');
             const selectedRank = RANKS[rankIndex];
-            let val = parseInt(starInput.value) || 0;
+            let val = parseInt(starInput.value, 10);
 
-            if (val < selectedRank.minStar) starInput.value = selectedRank.minStar;
-            if (val > selectedRank.maxStar) starInput.value = selectedRank.maxStar;
+            if (isNaN(val) || val < selectedRank.minStar) starInput.value = selectedRank.minStar;
+            else if (val > selectedRank.maxStar) starInput.value = selectedRank.maxStar;
+            else starInput.value = val;
             calculateAll();
         }
 
@@ -646,63 +798,45 @@
         }
 
         function calculateAll() {
-            if (activePage === 'regular') {
-                const startIdx = parseInt(document.getElementById('startRank').value);
-                const targetIdx = parseInt(document.getElementById('targetRank').value);
-                let startStar = parseInt(document.getElementById('startStar').value) || 0;
-                let targetStar = parseInt(document.getElementById('targetStar').value) || 0;
+            const isReg = activePage === 'regular';
+            const startIdx = parseInt(document.getElementById(isReg ? 'startRank' : 'gStartRank').value, 10);
+            const targetIdx = parseInt(document.getElementById(isReg ? 'targetRank' : 'gTargetRank').value, 10);
+            const startStarRaw = parseInt(document.getElementById(isReg ? 'startStar' : 'gStartStar').value, 10);
+            const targetStarRaw = parseInt(document.getElementById(isReg ? 'targetStar' : 'gTargetStar').value, 10);
+            const startStar = isNaN(startStarRaw) ? RANKS[startIdx].minStar : startStarRaw;
+            const targetStar = isNaN(targetStarRaw) ? RANKS[targetIdx].minStar : targetStarRaw;
 
-                const res = computeTierToTierCost(startIdx, startStar, targetIdx, targetStar, PRICE_REGULAR);
-                document.getElementById('calcAlertRegular').classList.toggle('hidden', res.valid);
+            const priceTable = isReg ? PRICE_REGULAR : PRICE_GENDONG;
+            const res = computeTierToTierCost(startIdx, startStar, targetIdx, targetStar, priceTable);
 
-                currentTotalStars = res.stars;
-                currentBasePrice = res.cost;
+            const alertEl = document.getElementById(isReg ? 'calcAlertRegular' : 'calcAlertGendong');
+            alertEl.classList.toggle('hidden', res.valid);
+            document.getElementById('summaryInvalidNote').classList.toggle('hidden', res.valid);
 
+            currentTotalStars = res.stars;
+            currentBasePrice = res.cost;
+
+            if (isReg) {
                 document.getElementById('regTotalStarsDisplay').innerText = `${currentTotalStars} Bintang`;
                 const estDays = Math.max(1, Math.ceil(currentTotalStars / 15));
                 document.getElementById('regEstTimeDisplay').innerText = currentTotalStars === 0 ? "-" : `${estDays} - ${estDays + 1} Hari`;
-
-                const startCleanName = RANKS[startIdx].name.split(' (')[0];
-                const targetCleanName = RANKS[targetIdx].name.split(' (')[0];
-
-                document.getElementById('summaryRow1Label').innerText = "Rank Awal:";
-                document.getElementById('summaryRow1Val').innerText = `${startCleanName} (⭐${res.sStar})`;
-                document.getElementById('summaryRow2Label').innerText = "Rank Tujuan:";
-                document.getElementById('summaryRow2Val').innerText = `${targetCleanName} (⭐${res.tStar})`;
-
-                document.getElementById('summaryStars').innerText = `${currentTotalStars} ⭐`;
-                document.getElementById('summaryPayment').innerText = selectedPaymentObj.name;
-                document.getElementById('summaryTotal').innerText = formatRupiah(currentBasePrice);
-
-            } else if (activePage === 'gendong') {
-                const gStartIdx = parseInt(document.getElementById('gStartRank').value);
-                const gTargetIdx = parseInt(document.getElementById('gTargetRank').value);
-                let gStartStar = parseInt(document.getElementById('gStartStar').value) || 0;
-                let gTargetStar = parseInt(document.getElementById('gTargetStar').value) || 0;
-
-                const res = computeTierToTierCost(gStartIdx, gStartStar, gTargetIdx, gTargetStar, PRICE_GENDONG);
-                document.getElementById('calcAlertGendong').classList.toggle('hidden', res.valid);
-
-                currentTotalStars = res.stars;
-                currentBasePrice = res.cost;
-
+            } else {
                 document.getElementById('genTotalStarsDisplay').innerText = `${currentTotalStars} Bintang`;
                 const estHours = Math.max(1, Math.ceil(currentTotalStars / 3));
                 document.getElementById('genEstTimeDisplay').innerText = currentTotalStars === 0 ? "-" : `± ${estHours} Jam Mabar`;
-
-                const startCleanName = RANKS[gStartIdx].name.split(' (')[0];
-                const targetCleanName = RANKS[gTargetIdx].name.split(' (')[0];
-
-                document.getElementById('summaryRow1Label').innerText = "Rank Awal:";
-                document.getElementById('summaryRow1Val').innerText = `${startCleanName} (⭐${res.sStar})`;
-                document.getElementById('summaryRow2Label').innerText = "Rank Tujuan:";
-                document.getElementById('summaryRow2Val').innerText = `${targetCleanName} (⭐${res.tStar})`;
-
-                document.getElementById('summaryStars').innerText = `${currentTotalStars} ⭐`;
-                document.getElementById('summaryPayment').innerText = selectedPaymentObj.name;
-                document.getElementById('summaryTotal').innerText = formatRupiah(currentBasePrice);
-
             }
+
+            const startCleanName = RANKS[startIdx].name.split(' (')[0];
+            const targetCleanName = RANKS[targetIdx].name.split(' (')[0];
+
+            document.getElementById('summaryRow1Label').innerText = "Rank Awal:";
+            document.getElementById('summaryRow1Val').innerText = `${startCleanName} (⭐${res.sStar})`;
+            document.getElementById('summaryRow2Label').innerText = "Rank Tujuan:";
+            document.getElementById('summaryRow2Val').innerText = `${targetCleanName} (⭐${res.tStar})`;
+
+            document.getElementById('summaryStars').innerText = `${currentTotalStars} ⭐`;
+            document.getElementById('summaryPayment').innerText = selectedPaymentObj.name;
+            document.getElementById('summaryTotal').innerText = formatRupiah(currentBasePrice);
         }
 
         // =====================================================
@@ -714,14 +848,14 @@
 
             MANUAL_PAYMENTS.forEach((pay, idx) => {
                 const card = document.createElement('div');
-                card.className = `payment-card ${idx === 0 ? 'active' : ''} cursor-pointer bg-white border-2 border-black rounded-xl p-3.5 transition hover:border-black`;
+                card.className = `payment-card neo-box ${idx === 0 ? 'active' : ''} cursor-pointer bg-[#fff9eb] p-3.5 transition hover:bg-[#faae2b]/20 min-w-0`;
                 card.onclick = () => selectPayment(idx);
                 card.innerHTML = `
-                    <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
-                        <span class="font-bold text-sm ${pay.color}">${pay.name}</span>
-                        <span class="text-[10px] bg-white text-black px-1.5 py-0.5 rounded whitespace-nowrap">${pay.badge}</span>
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="font-extrabold text-sm text-black">${pay.name}</span>
+                        <span class="text-[10px] font-bold bg-white border border-black text-black px-2 py-0.5 rounded whitespace-nowrap">${pay.badge}</span>
                     </div>
-                    <p class="text-xs text-[#555555] truncate">${pay.type === 'qris' ? 'Scan QRIS Toko' : pay.number}</p>
+                    <p class="text-xs font-medium text-gray-700 truncate">${pay.type === 'qris' ? 'Scan QRIS Toko' : pay.number}</p>
                 `;
                 container.appendChild(card);
             });
@@ -734,12 +868,12 @@
             const infoBox = document.getElementById('manualPaymentInfo');
             if (selectedPaymentObj.type === 'qris') {
                 infoBox.innerHTML = `
-                    <div class="flex flex-col sm:flex-row items-center gap-4">
-                        <img src="${selectedPaymentObj.qrisImage}" alt="QRIS" class="w-28 h-28 rounded-lg bg-white p-1.5 object-contain">
-                        <div>
-                            <span class="text-xs text-[#e8890c] font-bold uppercase">Pembayaran via ${selectedPaymentObj.name}</span>
-                            <p class="text-sm font-bold text-black mt-0.5">${selectedPaymentObj.holder}</p>
-                            <p class="text-xs text-[#555555] mt-1">Scan kode QR di samping menggunakan DANA, GoPay, OVO, ShopeePay, atau M-Banking Anda.</p>
+                    <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 sm:gap-4">
+                        <img src="${selectedPaymentObj.qrisImage}" alt="QRIS" class="w-36 h-36 sm:w-28 sm:h-28 rounded-xl border-2 border-black bg-white p-1.5 object-contain shrink-0">
+                        <div class="min-w-0 flex-1">
+                            <span class="text-xs text-[#d97706] font-extrabold uppercase">Pembayaran via ${selectedPaymentObj.name}</span>
+                            <p class="text-sm font-extrabold text-black mt-0.5">${selectedPaymentObj.holder}</p>
+                            <p class="text-xs text-gray-700 font-medium mt-1 leading-relaxed">Scan kode QR <span class="sm:hidden">di atas</span><span class="hidden sm:inline">di samping</span> menggunakan DANA, GoPay, OVO, ShopeePay, atau M-Banking Anda.</p>
                         </div>
                     </div>
                 `;
@@ -747,11 +881,11 @@
                 infoBox.innerHTML = `
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <span class="text-xs text-[#555555] block">Transfer Manual ke ${selectedPaymentObj.name}:</span>
-                            <span class="text-lg font-space-mono font-extrabold text-[#e8890c] tracking-wide">${selectedPaymentObj.number}</span>
-                            <span class="text-xs text-black block font-medium mt-0.5">${selectedPaymentObj.holder}</span>
+                            <span class="text-xs text-gray-600 font-semibold block">Transfer Manual ke ${selectedPaymentObj.name}:</span>
+                            <span class="text-lg font-mono-saweria font-extrabold text-[#d97706] tracking-wide">${selectedPaymentObj.number}</span>
+                            <span class="text-xs text-black block font-bold mt-0.5">${selectedPaymentObj.holder}</span>
                         </div>
-                        <button type="button" onclick="copyText('${selectedPaymentObj.number}', 'Nomor Rekening')" class="bg-white hover:bg-[#FFF8E1] text-[#e8890c] border-2 border-black px-3.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition">
+                        <button type="button" onclick="copyText('${selectedPaymentObj.number}', 'Nomor Rekening')" class="neo-btn bg-white hover:bg-[#fff9eb] text-black px-3.5 py-2 text-xs font-extrabold flex items-center gap-1.5">
                             <i class="fa-regular fa-copy"></i> Salin Nomor
                         </button>
                     </div>
@@ -761,11 +895,8 @@
             calculateAll();
         }
 
-
         // =====================================================
-        // CEK ID + SERVER (nickname otomatis via /api/check-nick
-        // kalau provider sudah dikonfigurasi; kalau belum,
-        // nickname diisi manual setelah format ID/Server valid.)
+        // CEK ID + SERVER
         // =====================================================
         const nickState = {
             '': { verified: false, id: '', server: '' },
@@ -791,7 +922,7 @@
         function setNickStatus(prefix, text, kind) {
             const el = nickEls(prefix).status;
             el.innerText = text;
-            el.className = 'text-xs font-semibold ' + (kind === 'ok' ? 'text-emerald-600' : kind === 'err' ? 'text-red-600' : 'text-[#555555]');
+            el.className = 'text-xs font-bold ' + (kind === 'ok' ? 'text-emerald-700' : kind === 'err' ? 'text-red-600' : 'text-gray-600');
         }
 
         function resetNickCheck(prefix) {
@@ -840,6 +971,7 @@
                     els.nick.readOnly = true;
                     nickState[prefix] = { verified: true, id, server };
                     setNickStatus(prefix, 'ID valid: ' + data.nickname, 'ok');
+                    clearOrderError(els.nick);
                 } else {
                     enableManualNick(prefix, 'ID/Server tidak ditemukan. Periksa lagi, atau isi nickname manual.');
                 }
@@ -852,32 +984,82 @@
         }
 
         function processOrder() {
+            clearOrderError();
             if (currentTotalStars <= 0) {
-                alert("Silakan pastikan jumlah bintang / target rank sudah benar!");
+                const targetRankEl = document.getElementById(activePage === 'regular' ? 'targetRank' : 'gTargetRank');
+                showOrderError("Rank tujuan harus lebih tinggi dari rank saat ini agar jumlah bintang minimal 1.", targetRankEl);
                 return;
             }
 
-            const buyerWa = document.getElementById('buyerWa').value.trim();
+            const buyerWaEl = document.getElementById('buyerWa');
+            const buyerWa = buyerWaEl.value.replace(/\D/g, '').trim();
+            buyerWaEl.value = buyerWa;
 
             if (activePage === 'regular') {
-                const userId = document.getElementById('userId').value.replace(/\D/g, '');
-                const userServer = document.getElementById('userServer').value.replace(/\D/g, '');
-                const userNick = document.getElementById('userNick').value.trim();
-                const userEmail = document.getElementById('userEmail').value.trim();
-                const userPass = document.getElementById('userPass').value.trim();
-                if (!isValidGameId(userId, userServer) || !userNick || !userEmail || !userPass || !buyerWa) {
-                    alert("Harap lengkapi ID, Server, Nickname, semua data login akun yang wajib diisi (*) beserta Nomor WhatsApp Anda!");
+                const userIdEl = document.getElementById('userId');
+                const userServerEl = document.getElementById('userServer');
+                const userNickEl = document.getElementById('userNick');
+                const userEmailEl = document.getElementById('userEmail');
+                const userPassEl = document.getElementById('userPass');
+
+                const userId = userIdEl.value.replace(/\D/g, '');
+                const userServer = userServerEl.value.replace(/\D/g, '');
+                const userNick = userNickEl.value.trim();
+                const userEmail = userEmailEl.value.trim();
+                const userPass = userPassEl.value.trim();
+
+                if (!/^\d{5,20}$/.test(userId)) {
+                    showOrderError("User ID wajib diisi (5–20 angka).", userIdEl);
+                    return;
+                }
+                if (!/^\d{3,6}$/.test(userServer)) {
+                    showOrderError("Server wajib diisi (3–6 angka).", userServerEl);
+                    return;
+                }
+                if (!userNick) {
+                    showOrderError("Nickname belum terisi. Klik 'Cek Nickname' terlebih dahulu.", userNickEl);
+                    return;
+                }
+                if (!userEmail) {
+                    showOrderError("Email / No. HP Akun wajib diisi.", userEmailEl);
+                    return;
+                }
+                if (!userPass) {
+                    showOrderError("Password Akun wajib diisi.", userPassEl);
                     return;
                 }
             } else {
-                const gUserId = document.getElementById('gUserId').value.replace(/\D/g, '');
-                const gUserServer = document.getElementById('gUserServer').value.replace(/\D/g, '');
-                const gUserNick = document.getElementById('gUserNick').value.trim();
-                const gSchedule = document.getElementById('gSchedule').value.trim();
-                if (!isValidGameId(gUserId, gUserServer) || !gUserNick || !gSchedule || !buyerWa) {
-                    alert("Harap lengkapi ID, Server, Nickname, Jadwal Main, serta Nomor WhatsApp Anda!");
+                const gUserIdEl = document.getElementById('gUserId');
+                const gUserServerEl = document.getElementById('gUserServer');
+                const gUserNickEl = document.getElementById('gUserNick');
+                const gScheduleEl = document.getElementById('gSchedule');
+
+                const gUserId = gUserIdEl.value.replace(/\D/g, '');
+                const gUserServer = gUserServerEl.value.replace(/\D/g, '');
+                const gUserNick = gUserNickEl.value.trim();
+                const gSchedule = gScheduleEl.value.trim();
+
+                if (!/^\d{5,20}$/.test(gUserId)) {
+                    showOrderError("User ID Kamu wajib diisi (5–20 angka).", gUserIdEl);
                     return;
                 }
+                if (!/^\d{3,6}$/.test(gUserServer)) {
+                    showOrderError("Server Kamu wajib diisi (3–6 angka).", gUserServerEl);
+                    return;
+                }
+                if (!gUserNick) {
+                    showOrderError("Nickname Kamu belum terisi. Klik 'Cek Nickname' terlebih dahulu.", gUserNickEl);
+                    return;
+                }
+                if (!gSchedule) {
+                    showOrderError("Jadwal / Jam Main wajib diisi.", gScheduleEl);
+                    return;
+                }
+            }
+
+            if (!buyerWa || buyerWa.length < 9 || buyerWa.length > 15) {
+                showOrderError("Nomor WhatsApp aktif wajib diisi dengan benar (contoh: 081234567890).", buyerWaEl);
+                return;
             }
 
             const randomNum = Math.floor(100000 + Math.random() * 900000);
@@ -887,36 +1069,36 @@
             const paymentBox = document.getElementById('modalPaymentBox');
             if (selectedPaymentObj.type === 'qris') {
                 paymentBox.innerHTML = `
-                    <span class="text-xs text-[#555555] block mb-2">Scan QRIS di bawah ini:</span>
-                    <img src="${selectedPaymentObj.qrisImage}" alt="QRIS" class="w-44 h-44 mx-auto rounded-xl bg-white p-2 mb-2 object-contain">
-                    <span class="text-xs font-bold text-black block">${selectedPaymentObj.holder}</span>
-                    <div class="border-t-2 border-black mt-3 pt-3 flex items-center justify-between">
+                    <span class="text-xs text-gray-600 font-semibold block mb-2">Scan QRIS di bawah ini:</span>
+                    <img src="${selectedPaymentObj.qrisImage}" alt="QRIS" class="w-40 h-40 mx-auto rounded-xl border-2 border-black bg-white p-1.5 mb-2 object-contain">
+                    <span class="text-xs font-extrabold text-black block">${selectedPaymentObj.holder}</span>
+                    <div class="border-t-2 border-dashed border-black mt-3 pt-3 flex items-center justify-between gap-2">
                         <div class="text-left">
-                            <span class="text-[11px] text-[#555555] block">Nominal Transfer:</span>
-                            <span class="text-base font-extrabold text-emerald-600">${formatRupiah(currentBasePrice)}</span>
+                            <span class="text-[11px] text-gray-600 font-semibold block">Nominal Transfer:</span>
+                            <span class="font-mono-saweria text-base font-extrabold text-emerald-700">${formatRupiah(currentBasePrice)}</span>
                         </div>
-                        <button onclick="copyText('${currentBasePrice}', 'Nominal Transfer')" class="bg-white hover:bg-[#FFF8E1] text-xs text-black px-3 py-1.5 rounded-lg border-2 border-black">
-                            <i class="fa-regular fa-copy mr-1"></i> Salin Nominal
+                        <button type="button" onclick="copyText('${currentBasePrice}', 'Nominal Transfer')" class="neo-btn bg-white hover:bg-[#fff9eb] text-xs font-extrabold text-black px-3 py-1.5 shrink-0">
+                            <i class="fa-regular fa-copy mr-1"></i> Salin
                         </button>
                     </div>
                 `;
             } else {
                 paymentBox.innerHTML = `
-                    <span class="text-xs text-[#555555] block">Transfer ke ${selectedPaymentObj.name}:</span>
+                    <span class="text-xs text-gray-600 font-semibold block">Transfer ke ${selectedPaymentObj.name}:</span>
                     <div class="flex items-center justify-center gap-2 my-1">
-                        <span class="text-xl font-space-mono font-extrabold text-[#e8890c]">${selectedPaymentObj.number}</span>
-                        <button onclick="copyText('${selectedPaymentObj.number}', 'Nomor Rekening')" class="bg-[#FFF3D1] hover:bg-[#FFE4B3] text-[#e8890c] px-2.5 py-1 rounded text-xs font-bold">
+                        <span class="text-xl font-mono-saweria font-extrabold text-[#d97706]">${selectedPaymentObj.number}</span>
+                        <button type="button" onclick="copyText('${selectedPaymentObj.number}', 'Nomor Rekening')" class="bg-[#fff9eb] hover:bg-[#faae2b]/30 text-black border border-black px-2.5 py-1 rounded text-xs font-bold">
                             <i class="fa-regular fa-copy"></i> Salin
                         </button>
                     </div>
-                    <span class="text-xs text-black font-semibold block">${selectedPaymentObj.holder}</span>
-                    <div class="border-t-2 border-black mt-3 pt-3 flex items-center justify-between">
+                    <span class="text-xs text-black font-bold block">${selectedPaymentObj.holder}</span>
+                    <div class="border-t-2 border-dashed border-black mt-3 pt-3 flex items-center justify-between gap-2">
                         <div class="text-left">
-                            <span class="text-[11px] text-[#555555] block">Nominal Transfer:</span>
-                            <span class="text-base font-extrabold text-emerald-600">${formatRupiah(currentBasePrice)}</span>
+                            <span class="text-[11px] text-gray-600 font-semibold block">Nominal Transfer:</span>
+                            <span class="font-mono-saweria text-base font-extrabold text-emerald-700">${formatRupiah(currentBasePrice)}</span>
                         </div>
-                        <button onclick="copyText('${currentBasePrice}', 'Nominal Transfer')" class="bg-white hover:bg-[#FFF8E1] text-xs text-black px-3 py-1.5 rounded-lg border-2 border-black">
-                            <i class="fa-regular fa-copy mr-1"></i> Salin Nominal
+                        <button type="button" onclick="copyText('${currentBasePrice}', 'Nominal Transfer')" class="neo-btn bg-white hover:bg-[#fff9eb] text-xs font-extrabold text-black px-3 py-1.5 shrink-0">
+                            <i class="fa-regular fa-copy mr-1"></i> Salin
                         </button>
                     </div>
                 `;
@@ -930,10 +1112,11 @@
                 const userServer = document.getElementById('userServer').value.replace(/\D/g, '');
                 const userNick = document.getElementById('userNick').value.trim();
                 document.getElementById('modalDetails').innerHTML = `
-                    <div class="flex justify-between"><span class="text-[#555555]">Layanan:</span><span class="font-semibold text-black">Joki Rank (Login)</span></div>
-                    <div class="flex justify-between"><span class="text-[#555555]">ID & Nickname:</span><span class="font-semibold text-black">${userId} (${userServer}) - ${userNick}</span></div>
-                    <div class="flex justify-between"><span class="text-[#555555]">Order Joki:</span><span class="font-semibold text-[#e8890c]">${row1Val} ➔ ${row2Val}</span></div>
-                    <div class="flex justify-between"><span class="text-[#555555]">Total Bintang:</span><span class="font-semibold text-black">${currentTotalStars} Bintang</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-gray-600 shrink-0">Layanan:</span><span class="font-extrabold text-black text-right">Joki Rank (Login)</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-gray-600 shrink-0">ID &amp; Nick:</span><span class="font-bold text-black text-right [overflow-wrap:anywhere]">${escapeHtml(userId)} (${escapeHtml(userServer)}) - ${escapeHtml(userNick)}</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-gray-600 shrink-0">Order Joki:</span><span class="font-extrabold text-[#d97706] text-right">${escapeHtml(row1Val)} ➔ ${escapeHtml(row2Val)}</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-gray-600 shrink-0">Total Bintang:</span><span class="font-mono-saweria font-bold text-black text-right">${currentTotalStars} Bintang</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-gray-600 shrink-0">WA Pembeli:</span><span class="font-mono-saweria font-bold text-black text-right">${escapeHtml(buyerWa)}</span></div>
                 `;
             } else {
                 const gUserId = document.getElementById('gUserId').value.replace(/\D/g, '');
@@ -941,11 +1124,12 @@
                 const gUserNick = document.getElementById('gUserNick').value.trim();
                 const gSchedule = document.getElementById('gSchedule').value.trim();
                 document.getElementById('modalDetails').innerHTML = `
-                    <div class="flex justify-between"><span class="text-[#555555]">Layanan:</span><span class="font-semibold text-[#e8890c]">Joki Gendong (Mabar)</span></div>
-                    <div class="flex justify-between"><span class="text-[#555555]">ID & Nickname:</span><span class="font-semibold text-black">${gUserId} (${gUserServer}) - ${gUserNick}</span></div>
-                    <div class="flex justify-between"><span class="text-[#555555]">Order Gendong:</span><span class="font-semibold text-[#e8890c]">${row1Val} ➔ ${row2Val}</span></div>
-                    <div class="flex justify-between"><span class="text-[#555555]">Total Bintang:</span><span class="font-semibold text-black">${currentTotalStars} Bintang ⭐</span></div>
-                    <div class="flex justify-between"><span class="text-[#555555]">Jadwal Main:</span><span class="font-semibold text-black">${gSchedule}</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-gray-600 shrink-0">Layanan:</span><span class="font-extrabold text-[#d97706] text-right">Joki Gendong (Mabar)</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-gray-600 shrink-0">ID &amp; Nick:</span><span class="font-bold text-black text-right [overflow-wrap:anywhere]">${escapeHtml(gUserId)} (${escapeHtml(gUserServer)}) - ${escapeHtml(gUserNick)}</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-gray-600 shrink-0">Order Gendong:</span><span class="font-extrabold text-[#d97706] text-right">${escapeHtml(row1Val)} ➔ ${escapeHtml(row2Val)}</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-gray-600 shrink-0">Total Bintang:</span><span class="font-mono-saweria font-bold text-black text-right">${currentTotalStars} Bintang ⭐</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-gray-600 shrink-0">Jadwal Main:</span><span class="font-bold text-black text-right [overflow-wrap:anywhere]">${escapeHtml(gSchedule)}</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-gray-600 shrink-0">WA Pembeli:</span><span class="font-mono-saweria font-bold text-black text-right">${escapeHtml(buyerWa)}</span></div>
                 `;
             }
 
@@ -959,8 +1143,8 @@
         function sendToWhatsApp() {
             const buyerWa = document.getElementById('buyerWa').value.trim();
             const grandTotal = formatRupiah(currentBasePrice);
-            const destInfo = selectedPaymentObj.type === 'qris' 
-                ? `${selectedPaymentObj.name}` 
+            const destInfo = selectedPaymentObj.type === 'qris'
+                ? `${selectedPaymentObj.name}`
                 : `${selectedPaymentObj.name} (${selectedPaymentObj.number})`;
 
             const startText = document.getElementById('summaryRow1Val').innerText;
@@ -988,7 +1172,8 @@ No. Invoice : *#${currentInvoice}*
 ----------------------------------------
 *DATA AKUN:*
 • Login Via : ${loginVia}
-• ID (Server) : ${userId} (${userServer})\n• Nickname : ${userNick}
+• ID (Server) : ${userId} (${userServer})
+• Nickname : ${userNick}
 • Email/HP : ${userEmail}
 • Password : ${userPass}
 • Catatan : ${userNote}
@@ -1017,7 +1202,8 @@ No. Invoice : *#${currentInvoice}*
 • Total Bintang : ${currentTotalStars} Bintang ⭐
 ----------------------------------------
 *DATA MABAR PEMBELI:*
-• ID (Server) : ${gUserId} (${gUserServer})\n• Nickname : ${gUserNick}
+• ID (Server) : ${gUserId} (${gUserServer})
+• Nickname : ${gUserNick}
 • Role Pembeli : ${gUserRole}
 • Jadwal Main : ${gSchedule}
 • Catatan : ${gUserNote}
